@@ -1,0 +1,35 @@
+name: Decode og-cover asset
+
+# og-cover.png is committed as base64 text (_deploy_b64/og-cover.png.b64) because
+# the publishing connector only writes text. This workflow decodes it back to
+# og-cover.png and commits it if it is missing. GitHub Pages is served from the
+# main branch (root), so no separate Pages deployment job is needed.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode og-cover.png if missing
+        run: |
+          if [ -s og-cover.png ]; then
+            echo "og-cover.png already present"
+          else
+            base64 -d _deploy_b64/og-cover.png.b64 > og-cover.png
+          fi
+          ls -la og-cover.png
+      - name: Commit decoded asset if missing
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add og-cover.png
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Decode og-cover.png from base64"
+          git push
