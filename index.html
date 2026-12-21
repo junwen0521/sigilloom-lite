@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Magic Circle &amp; Arcane Sigil Generator — SigilLoom Lite | Summoning Circles, Ground Decals &amp; Aura Rings Online</title>
+<meta name="description" content="Free procedural 2D magic circle, arcane sigil and rotating aura ring generator that runs in your browser. Create arcane star sigils, solar sanctum seals, frost crystals, flame vortexes, alchemy circles and gravity wells from 6 separately rotatable layers with 6 free presets, 4 free VFX palettes, deterministic seeds and symmetry folds 3–12. Live animated preview with per-layer rotation. Export a free 256×256 composite PNG. SigilLoom Full Version adds all 16 spell styles, 24 presets, 12 palettes, custom colors, 512 / 1024 px, 6-layer PNG stack, grayscale alpha mask, 8/16-frame rotating flipbooks, .sigilloom.json presets and a Unity 2022.3/6 Editor plugin with 1-Click SigilLoomAuraRig Prefab.">
+<meta name="keywords" content="free magic circle generator, arcane sigil generator, summoning circle, spell circle, magic seal, ground decal, buff aura ring, rotating aura, VFX sprite, flipbook sprite sheet, unity 2d, procedural generation, game assets">
+<meta name="author" content="Zhang Jun Wen">
+<meta name="copyright" content="Copyright (c) 2026 Zhang Jun Wen">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14101f">
+<link rel="canonical" href="https://junwen0521.github.io/sigilloom-lite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SigilLoom Lite">
+<meta property="og:title" content="SigilLoom Lite — Free Magic Circle &amp; Arcane Sigil Generator Online">
+<meta property="og:description" content="Free browser procedural 2D magic circle, arcane sigil and aura ring generator: 6 spell styles, 6 presets, 4 VFX palettes, deterministic seeds, symmetry folds, live rotating preview, free 256×256 composite PNG export. Full Version adds 16 styles, 24 presets, 12 palettes, 512 / 1024 px, 6-layer PNG stack, grayscale alpha mask, 8/16-frame flipbooks and a Unity plugin with 1-Click SigilLoomAuraRig Prefab.">
+<meta property="og:image" content="https://junwen0521.github.io/sigilloom-lite/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SigilLoom — procedural 2D magic circles, arcane sigils, ground decals and rotating buff aura rings">
+<meta property="og:url" content="https://junwen0521.github.io/sigilloom-lite/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SigilLoom Lite — Free Magic Circle &amp; Arcane Sigil Generator Online">
+<meta name="twitter:description" content="Free procedural magic circles, arcane sigils, summoning seals and aura rings with deterministic seeds, symmetry folds, live per-layer rotation and free 256×256 PNG export.">
+<meta name="twitter:image" content="https://junwen0521.github.io/sigilloom-lite/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2314101f%22/><circle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%23c9a6ff%22 stroke-width=%222%22/><circle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22none%22 stroke=%22%23ffd166%22 stroke-width=%221%22/><polygon points=%2216,7 24,21 8,21%22 fill=%22none%22 stroke=%22%23c9a6ff%22 stroke-width=%221.5%22/><polygon points=%2216,25 8,11 24,11%22 fill=%22none%22 stroke=%22%23c9a6ff%22 stroke-width=%221.5%22/></svg>">
+<link rel="stylesheet" href="lite.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SigilLoom Lite",
+  "url": "https://junwen0521.github.io/sigilloom-lite/",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Procedural 2D magic circle, arcane sigil and aura ring generator",
+  "operatingSystem": "Any (web browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Zhang Jun Wen" }
+}
+</script>
+</head>
+<body>
+<div class="promo-banner" id="promoBanner">
+  <span class="promo-text"><strong>SigilLoom Lite</strong> · Free Browser Edition — 6 spell / faction styles, 6 presets, 4 VFX palettes, seed randomize, symmetry folds, live rotating preview &amp; free 256×256 composite PNG export.</span>
+  <a class="cta" id="bannerCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+</div>
+
+<header class="top">
+  <div class="logo" aria-hidden="true">✦</div>
+  <div>
+    <h1>SigilLoom <span class="lite-tag">Lite</span></h1>
+    <p class="sub">Free Procedural 2D Magic Circle, Arcane Sigil, Summoning Seal, Ground Decal &amp; Rotating Aura Ring Generator · 100% offline · deterministic seeds</p>
+  </div>
+  <div class="spacer"></div>
+  <span class="badge">6 free styles</span><span class="badge">6 free presets</span><span class="badge">4 free palettes</span><span class="badge">6 rotating layers</span><span class="badge">256 px PNG export</span>
+</header>
+
+<main class="app">
+  <section class="panel" id="leftPanel" aria-label="Spell style, presets and palettes">
+    <h2>Spell / faction style <span class="count">6 free / 16</span></h2>
+    <div class="archGrid" id="styleGrid"></div>
+
+    <h2>Presets <span class="count">6 free / 24</span></h2>
+    <div class="presets" id="presetButtons"></div>
+
+    <h2>VFX palette <span class="count">4 free / 12</span></h2>
+    <div class="palettes" id="paletteButtons"></div>
+
+    <h2>Custom colors <span class="lock">🔒 PRO</span></h2>
+    <div class="seg" id="colorSeg">
+      <button class="locked" data-lock="colors">Primary <span class="lock">🔒 PRO</span></button>
+      <button class="locked" data-lock="colors">Secondary <span class="lock">🔒 PRO</span></button>
+      <button class="locked" data-lock="colors">Glow <span class="lock">🔒 PRO</span></button>
+    </div>
+
+    <h2>Resolution</h2>
+    <div class="seg" id="resSeg">
+      <button data-res="0" class="active">256×256</button>
+      <button data-res="1" class="locked" data-lock="hd">512×512 HD <span class="lock">🔒 PRO</span></button>
+      <button data-res="2" class="locked" data-lock="hd">1024×1024 HD <span class="lock">🔒 PRO</span></button>
+    </div>
+  </section>
+
+  <section class="stage" aria-label="Magic circle preview">
+    <div class="panel toolbar">
+      <button id="btnPlay">⏸ Pause Rotation</button>
+      <label class="chk inline"><input type="checkbox" id="chkPulse" checked> Breathing pulse</label>
+      <span class="hint">Backdrop</span>
+      <div class="seg" id="bgSeg">
+        <button data-bg="dark" class="active">Dark</button>
+        <button data-bg="black">Black (additive)</button>
+        <button data-bg="checker">Checkerboard</button>
+        <button data-bg="light">Light</button>
+      </div>
+    </div>
+    <div class="canvasWrap bg-dark" id="previewWrap">
+      <canvas id="preview" width="512" height="512" aria-label="Magic circle live preview"></canvas>
+    </div>
+    <div class="frameInfo" id="frameInfo">Live rotating preview · 256×256</div>
+    <div class="status" id="status" role="status"></div>
+
+    <div class="panel seo">
+      <h2>Free magic circle, arcane sigil, summoning seal and aura ring generator for Unity and indie games</h2>
+      <p>SigilLoom Lite procedurally draws glowing <strong>2D magic circles</strong> right in your browser: <strong>arcane star sigils</strong>, <strong>solar sanctum seals</strong>, <strong>frost crystals</strong>, <strong>flame vortexes</strong>, <strong>alchemy circles</strong> and <strong>gravity wells</strong>. Every sigil is built from <strong>6 separately rotatable layers</strong> — energy halo, outer runic ring, polygon &amp; starburst lattice, arcane glyph band, radial spokes &amp; elemental nodes and center core seal. Pick one of 6 free spell styles, load one of 6 starter presets, switch between 4 VFX palettes, change the deterministic seed for new rune variations and set the symmetry folds (3–12). Watch the <strong>live animated preview</strong> with real-time per-layer rotation and breathing pulse, then export a free <strong>256×256 composite PNG</strong> for spell effects, ground decals and buff auras. No install, no account, no uploads — it works offline from a downloaded copy too. Every magic circle you generate is yours to use in commercial and non-commercial games.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="rightPanel" aria-label="Design controls, current sigil and export">
+    <h2>Current sigil</h2>
+    <div class="kv" id="sigilKv"></div>
+
+    <label for="seedInput">Seed (deterministic)</label>
+    <div class="row">
+      <input type="number" id="seedInput" min="0" max="2147483647" step="1" value="1001">
+      <button id="btnRandom" style="flex:0 0 auto">🎲 Randomize</button>
+    </div>
+
+    <h2 style="margin-top:16px">Design controls</h2>
+    <label for="foldsRange">Symmetry folds (3–12)</label>
+    <div class="sliderRow"><input type="range" id="foldsRange" min="3" max="12" step="1" value="6"><output id="foldsV">6</output></div>
+    <label for="thickRange">Ring thickness</label>
+    <div class="sliderRow"><input type="range" id="thickRange" min="10" max="100" step="1" value="50"><output id="thickV">50</output></div>
+    <label for="densityRange">Glyph density</label>
+    <div class="sliderRow"><input type="range" id="densityRange" min="0" max="100" step="1" value="60"><output id="densityV">60</output></div>
+    <label for="glowRange">Glow intensity</label>
+    <div class="sliderRow"><input type="range" id="glowRange" min="0" max="100" step="1" value="70"><output id="glowV">70</output></div>
+
+    <h2 style="margin-top:16px">Rotatable layers</h2>
+    <table class="layers">
+      <thead><tr><th>On</th><th>Layer</th><th>deg/s</th><th>Dir</th></tr></thead>
+      <tbody id="layerTable"></tbody>
+    </table>
+
+    <h2 style="margin-top:16px">Export (256×256)</h2>
+    <div class="exportList">
+      <button id="btnExportPng" class="primary">⬇ Composite PNG (256×256, free)</button>
+      <button id="btnExportLayers" class="locked" data-lock="layers">6-Layer PNG Stack <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportMask" class="locked" data-lock="mask">Grayscale Alpha Mask PNG <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportFlip8" class="locked" data-lock="flipbook">8-Frame Flipbook Sheet PNG (8×1) <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportFlip16" class="locked" data-lock="flipbook">16-Frame Flipbook Sheet PNG (4×4) <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportHd" class="locked" data-lock="hd">512×512 / 1024×1024 HD Exports <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportPreset" class="locked" data-lock="preset">Export Preset (.sigilloom.json) <span class="lock">🔒 PRO</span></button>
+      <button id="btnUnity" class="locked" data-lock="unity">Unity Editor Plugin (Tools &gt; SigilLoom) &amp; 1-Click SigilLoomAuraRig Prefab <span class="lock">🔒 PRO</span></button>
+    </div>
+    <p class="note">Flipbooks advance each layer by one symmetry period (360/folds). Rings and lattices repeat, but seeded runes and glyphs differ per sector, so the loop is near-seamless rather than perfectly identical. Use real-time <code>SigilLoomAuraRig</code> layer rotation for perfectly seamless animation.</p>
+
+    <div class="upgrade" id="upgradeBox">
+      <h3>SigilLoom Full Version</h3>
+      <ul>
+        <li>All <strong>16 spell / faction styles</strong> &amp; <strong>24 built-in presets</strong></li>
+        <li>All <strong>12 VFX palettes</strong> &amp; custom primary / secondary / glow colors</li>
+        <li><strong>512×512 &amp; 1024×1024</strong> resolutions</li>
+        <li><strong>6-layer PNG stack</strong> + <strong>grayscale alpha mask PNG</strong> for tinting, dissolve &amp; decal blending</li>
+        <li><strong>8-frame (8×1) &amp; 16-frame (4×4)</strong> rotating flipbook sheets (near-seamless loop)</li>
+        <li><strong>.sigilloom.json</strong> deterministic preset export (shared with Unity)</li>
+        <li><strong>Unity 2022.3 LTS+ / Unity 6</strong> Editor plugin (<code>Tools &gt; SigilLoom</code>): pixel-identical C# engine, automatic flipbook slicing &amp; 1-Click <code>SigilLoomAuraRig</code> rotating aura Prefab</li>
+      </ul>
+      <a class="cta block" id="upgradeCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+      <p class="small">Also on the Unity Asset Store ($8.99).</p>
+    </div>
+  </section>
+</main>
+
+<section class="compare panel" aria-label="Lite vs Full comparison">
+  <h2>SigilLoom Lite vs Full Version</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Lite (free)</th><th>Full Version ($5.99 Gumroad / $8.99 Unity Asset Store)</th></tr></thead>
+    <tbody>
+      <tr><td>Spell / faction styles</td><td>6 (Arcane Star, Solar Sanctum, Frost Crystal, Flame Vortex, Alchemy Circle, Gravity Well)</td><td>All 16</td></tr>
+      <tr><td>Built-in presets</td><td>6 starter</td><td>All 24</td></tr>
+      <tr><td>VFX palettes</td><td>4</td><td>All 12 + custom primary / secondary / glow colors</td></tr>
+      <tr><td>Seed &amp; randomize, symmetry folds, thickness, density, glow</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Live animated preview (per-layer rotation, breathing pulse, 4 backdrops)</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Per-layer visibility</td><td>✔</td><td>✔ + per-layer rotation speed &amp; layer solo inspect</td></tr>
+      <tr><td>Single composite PNG export</td><td>256×256</td><td>256×256, 512×512 &amp; 1024×1024</td></tr>
+      <tr><td>6-layer PNG stack (layer_0_halo … layer_5_core) + layer config JSON</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>Grayscale alpha mask PNG</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>8-frame &amp; 16-frame rotating flipbook sheets (near-seamless; use SigilLoomAuraRig for perfectly seamless rotation)</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>.sigilloom.json preset export</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>Unity 2022.3 LTS+ / Unity 6 Editor plugin (Tools &gt; SigilLoom) &amp; 1-Click SigilLoomAuraRig Prefab</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+    </tbody>
+  </table>
+  <p class="center"><a class="cta" id="compareCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a></p>
+</section>
+
+<footer>
+  <nav class="foot-links">More free tools:
+    <a href="https://junwen0521.github.io/boroughloom-lite/">BoroughLoom Lite</a> ·
+    <a href="https://junwen0521.github.io/sylvaloom-lite/">SylvaLoom Lite</a> ·
+    <a href="https://junwen0521.github.io/hullloom-lite/">HullLoom Lite</a> ·
+    <a href="https://junwen0521.github.io/actorloom-lite/">ActorLoom Lite</a> ·
+    <a href="https://junwen0521.github.io/relicloom-lite/">RelicLoom Lite</a> ·
+    <a href="https://wuyoung.gumroad.com/">Wuyoung Gumroad Store</a>
+  </nav>
+  <div>Magic circles and sigils you generate are 100% yours, royalty-free · Works fully offline from file:// or https:// · No AI/ML: 100% deterministic math-based generation · Copyright (c) 2026 Zhang Jun Wen</div>
+</footer>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <h3 id="modalTitle">🔒 Full Version feature</h3>
+    <p id="modalText"></p>
+    <ul class="modal-list">
+      <li>16 spell / faction styles &amp; 24 presets</li>
+      <li>12 VFX palettes &amp; custom primary / secondary / glow colors</li>
+      <li>512×512 &amp; 1024×1024 resolutions</li>
+      <li>6-layer PNG stack, grayscale alpha mask &amp; 8/16-frame rotating flipbooks</li>
+      <li>.sigilloom.json presets shared with Unity</li>
+      <li>Unity 2022.3 LTS+ / Unity 6 Editor plugin (Tools &gt; SigilLoom) &amp; 1-Click SigilLoomAuraRig Prefab</li>
+    </ul>
+    <a class="cta block" id="modalCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="lite.js"></script>
+</body>
+</html>
